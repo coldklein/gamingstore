@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LEVEL UP — Gaming Store</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#090909">
+<script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js"></script>
 <style>
 :root{--bg:#090909;--panel:#151515;--panel2:#202020;--ink:#fff;--muted:#aaa;--red:#e32636;--red2:#ff4656;--line:#3a2023;--green:#64d98b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#410c12,transparent 40%),#090909;color:var(--ink);font-family:Inter,system-ui,Arial}button,input,select{font:inherit}button{cursor:pointer;color:white;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#222}button:hover{filter:brightness(1.15)}.primary{background:linear-gradient(110deg,#a51624,#f33b4c);border:0;font-weight:800}.wrap{max-width:1300px;margin:auto;padding:20px}.header{position:sticky;top:0;background:#090909ee;backdrop-filter:blur(12px);z-index:9;border-bottom:1px solid var(--line)}.bar{max-width:1300px;margin:auto;padding:13px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.logo{font-weight:1000;font-size:22px;letter-spacing:1px}.logo span{color:var(--red2)}.search{display:flex;flex:1;min-width:240px}.search input{flex:1;min-width:0;background:#161616;border:1px solid var(--line);border-radius:10px 0 0 10px;color:white;padding:12px}.search button{border-radius:0 10px 10px 0}.hero{padding:44px 30px;margin:18px 0;border:1px solid #75242d;border-radius:22px;background:linear-gradient(120deg,#5c101a88,#111),#141414}.hero small{color:#ff7885;letter-spacing:3px;font-weight:900}.hero h1{font-size:clamp(36px,7vw,65px);line-height:1.03;margin:12px 0}.hero h1 em{color:var(--red2);font-style:normal}.hero p{max-width:650px;color:#ccc;line-height:1.65}.actions{display:flex;gap:9px;flex-wrap:wrap}.section{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0 14px}.section h2{margin:0;font-size:20px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip.active{background:var(--red);border-color:var(--red)}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:16px}.card{background:linear-gradient(150deg,#1b1516,#121212);border:1px solid var(--line);border-radius:17px;padding:13px;display:flex;flex-direction:column;gap:8px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#e54854}.pic{height:160px;background:radial-gradient(circle,#4a2024,#191313);display:grid;place-items:center;border-radius:12px;font-size:70px;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}.name{font-weight:850;font-size:16px}.price{color:#ff5968;font-size:19px;font-weight:900}.was{font-size:12px;color:#aaa;text-decoration:line-through;margin-left:8px}.sale{background:#ff4c5a;color:#190709;font-size:11px;font-weight:900;padding:4px 8px;border-radius:20px;align-self:flex-start}.tag{font-size:11px;color:#aaa}.stock{font-size:12px;color:var(--green)}.card .actions button{flex:1}.empty{border:1px dashed var(--line);border-radius:14px;padding:35px;text-align:center;color:var(--muted)}.modal{position:fixed;inset:0;background:#000b;z-index:30;display:none;overflow:auto;padding:20px}.modal.show{display:grid;place-items:center}.box{background:#151515;border:1px solid var(--line);border-radius:18px;padding:20px;width:min(720px,100%);max-height:90vh;overflow:auto}.box h2{margin-top:0}.close{float:right}.cartline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.cartline .qty{display:flex;align-items:center;gap:5px}.qty button{padding:5px 9px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field select,.field textarea{background:#090909;border:1px solid var(--line);color:white;padding:11px;border-radius:10px;width:100%}.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.inventoryrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0d0d0d;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}.footer{text-align:center;color:#777;padding:35px 0;font-size:12px}.hidden{display:none!important}@media(max-width:600px){.wrap{padding:12px}.bar{padding:10px}.hero{padding:28px 20px}.admin-grid{grid-template-columns:1fr}.logo{font-size:18px}}
 /* PWA 2 — phone-only layout */
@@ -10,20 +11,295 @@
 /* LEVEL UP ULTRA — visual upgrade */
 :root{--red:#ff253d;--red2:#ff6474;--line:#53232a}body{background:radial-gradient(ellipse at 80% -10%,#650b1a66,transparent 45%),radial-gradient(ellipse at 0% 30%,#25060b55,transparent 35%),#070708}.header{border-bottom-color:#a32b39;box-shadow:0 8px 28px #0008}.logo{font-size:25px;text-shadow:0 0 18px #ff253d55}.hero{position:relative;overflow:hidden;box-shadow:inset 0 0 40px #ff243b12,0 15px 50px #0008}.hero:after{content:'⚡';position:absolute;right:5%;top:5%;font-size:clamp(90px,18vw,220px);opacity:.08;transform:rotate(12deg);pointer-events:none}.hero small{display:inline-block;border:1px solid #ff647455;background:#ff253d14;padding:7px 12px;border-radius:99px}.hero h1 em{text-shadow:0 0 25px #ff253d55}.card{position:relative;overflow:hidden;box-shadow:0 8px 20px #0004}.card:before{content:'';position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#ff253d,transparent);opacity:.45}.card:hover{box-shadow:0 12px 30px #ff253d18}.pic{background:radial-gradient(circle,#7a1725,#191313 65%);border:1px solid #ffffff08}.filters .chip{border-radius:99px}.filters .chip:hover{border-color:var(--red2)}#sort{background:#171717;color:white;border:1px solid var(--line);border-radius:10px;padding:10px}.ultra-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.ultra-stat{border:1px solid #4d1d24;border-radius:14px;padding:12px;background:linear-gradient(140deg,#241013,#111);text-align:center}.ultra-stat strong{display:block;font-size:20px;color:#ff5968}.ultra-stat span{font-size:11px;color:#aaa;letter-spacing:1px}.wish{position:absolute;top:12px;right:12px;z-index:2;border-radius:50%;width:40px;height:40px;padding:0;background:#090909d9;font-size:20px;border-color:#66303a}.wish.on{color:#ff4355;border-color:#ff4355}.card{padding-top:14px}.card .actions{margin-top:auto}.card .actions button{min-height:42px}.ultra-banner{border:1px solid #6b252f;background:linear-gradient(90deg,#3b0c14,#141414);border-radius:12px;padding:10px 14px;color:#ffc4ca;font-size:13px;margin:12px 0}.toast-ultra{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:99;background:#171717;border:1px solid #ff253d;border-radius:999px;padding:12px 18px;box-shadow:0 10px 40px #0009;color:white;font-weight:800;animation:pop .2s ease}.hidden{display:none!important}@keyframes pop{from{opacity:0;transform:translate(-50%,15px)}to{opacity:1;transform:translate(-50%,0)}}@media(max-width:600px){.ultra-stats{gap:6px}.ultra-stat{padding:9px 5px}.ultra-stat strong{font-size:16px}.ultra-stat span{font-size:9px}.bar{grid-template-columns:1fr 1fr 1fr}.logo{grid-column:1/-1}.wish{width:36px;height:36px}}
 </style>
+<style>
+/* AI link box */
+.ai{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%}
+.ai input[type=text],.ai input#aiUrl{flex:1;min-width:160px;background:#161616;border:1px solid var(--line);border-radius:10px;color:white;padding:10px 12px;font-size:13px}
+.ai button{padding:9px 14px;font-size:13px}
+.think{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;white-space:nowrap;cursor:pointer}.think input{accent-color:var(--red)}
+#aiStatus{font-size:12px;color:var(--muted);white-space:nowrap}#aiStatus.good{color:var(--green)}#aiStatus.bad{color:var(--red2)}
+.ai-answer{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red2);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.5;margin:12px 0;white-space:pre-wrap}
+.ai-extra{color:var(--muted);font-size:13px;margin:6px 0}
+details.ai-details{margin:12px 0;color:var(--muted)}details.ai-details pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--ink);white-space:pre-wrap;font-family:Consolas,monospace;font-size:13px}
+</style>
 </head><body>
-<header class="header"><div class="bar"><div class="logo">LEVEL<span>UP</span> ⚡</div><div class="search"><input id="search" placeholder="Search games, consoles, gear, budgets…"><button class="primary" id="searchBtn">Search</button></div><button id="wishlistBtn">♡ Wishlist <span id="wishCount">0</span></button><button id="cartBtn">🛒 Cart <span id="cartCount">0</span></button><button id="adminBtn">⚙ Manage</button></div></header>
+<header class="header"><div class="bar"><div class="logo">LEVEL<span>UP</span> ⚡</div><div class="search"><input id="search" placeholder="Search games, consoles, gear, budgets…"><button class="primary" id="searchBtn">Search</button></div><button id="wishlistBtn">♡ Wishlist <span id="wishCount">0</span></button><button id="cartBtn">🛒 Cart <span id="cartCount">0</span></button><button id="adminBtn">⚙ Manage</button><div class="ai"><label class="think" title="The AI reasons before searching: better results, but slower"><input type="checkbox" id="think"> 🧠 Think</label><input id="aiUrl" type="text" placeholder="Paste AI server link (https://…trycloudflare.com)" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="aiConnect">Connect AI</button><span id="aiStatus">AI offline</span></div></div></header>
 <main class="wrap" id="store"><section class="hero"><small>NAIROBI GAMING MARKETPLACE</small><h1>PLAY MORE.<br><em>PAY LESS.</em></h1><p>Find games, consoles, controllers and gear. Browse, compare, build a cart and create an order.</p><div class="actions"><button class="primary" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Explore store ↓</button><button id="heroCart">Open cart 🛒</button></div></section><div class="ultra-banner">⚡ LEVEL UP ULTRA · Nairobi gaming deals · Build your setup, one upgrade at a time</div><div class="ultra-stats"><div class="ultra-stat"><strong id="ultraProducts">—</strong><span>ITEMS TO EXPLORE</span></div><div class="ultra-stat"><strong id="ultraDeals">—</strong><span>DEALS LIVE</span></div><div class="ultra-stat"><strong id="ultraStock">—</strong><span>IN STOCK</span></div></div>
-<div class="section"><h2 id="heading">FEATURED GEAR</h2><span class="muted" id="count"></span></div><div class="filters" id="filters"></div><div class="section"><div class="muted" id="showing"></div><select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="discount">Biggest discount</option><option value="name">Name A–Z</option></select></div><section id="catalogue"><div class="grid" id="grid"></div></section></main>
+<div class="section"><h2 id="heading">FEATURED GEAR</h2><span class="muted" id="count"></span></div><div class="filters" id="filters"></div><div class="section"><div class="muted" id="showing"></div><select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="discount">Biggest discount</option><option value="name">Name A–Z</option></select></div><div id="aiResult" class="hidden"><div class="ai-answer" id="aiAnswer"></div><div class="ai-extra" id="aiTiming"></div><details class="ai-details hidden" id="aiThinkBox"><summary>What the AI was thinking</summary><pre id="aiThinking"></pre></details><details class="ai-details hidden" id="aiSqlBox"><summary>How the AI found these (the SQL it wrote)</summary><pre id="aiSql"></pre></details><button id="aiBack">← Back to all products</button></div><section id="catalogue"><div class="grid" id="grid"></div></section></main>
 <section class="wrap hidden" id="admin"><button id="return">← Store</button><div class="section"><h2>STORE CONTROL ROOM</h2><button id="export">Export CSV</button><button id="importBtn">Import CSV</button><input type="file" id="csvFile" accept=".csv,text/csv" hidden></div><div class="box" style="width:100%;max-height:none"><h3 id="formTitle">Add product</h3><form id="productForm"><div class="admin-grid"><div class="field"><label>Name</label><input name="name" required></div><div class="field"><label>Emoji or image URL</label><input name="image" value="🎮"></div><div class="field"><label>Category</label><select name="category"><option>games</option><option>consoles</option><option>controllers</option><option>accessories</option><option>gaming pcs</option></select></div><div class="field"><label>Platform</label><select name="platform"><option>PlayStation</option><option>Xbox</option><option>Nintendo</option><option>PC</option><option>Multi-platform</option></select></div><div class="field"><label>Genre / type</label><input name="genre" required></div><div class="field"><label>Condition</label><select name="condition"><option>new</option><option>used</option></select></div><div class="field"><label>Shop</label><input name="shop" value="Level Up Store" required></div><div class="field"><label>Area</label><input name="area" value="Nairobi CBD" required></div><div class="field"><label>Price KSh</label><input name="price" type="number" min="0" required></div><div class="field"><label>Discount %</label><input name="discount" type="number" min="0" max="100" value="0"></div><div class="field"><label>Stock</label><input name="stock" type="number" min="0" value="1"></div></div><div class="actions"><button class="primary" type="submit">Save product</button><button type="button" id="cancel">Clear</button></div></form></div><div class="section"><h2>Inventory</h2><span id="adminCount" class="muted"></span></div><div id="inventory"></div></section>
 <div class="modal" id="cartModal"><div class="box"><button class="close" data-close="cartModal">✕</button><h2>🛒 Your cart</h2><div id="cartItems"></div><div class="section"><strong>Total</strong><strong id="cartTotal">KSh 0</strong></div><h3>Checkout details</h3><form id="checkout"><div class="field"><label>Customer name</label><input name="customer" required></div><div class="field"><label>Phone number</label><input name="phone" required></div><div class="field"><label>Delivery location</label><input name="location" placeholder="Area, Nairobi" required></div><div class="field"><label>Notes</label><textarea name="notes" rows="2"></textarea></div><button class="primary" type="submit">Create order summary</button></form><p class="muted">This demo creates an order summary locally. It does not process payments or send orders to a real shop.</p></div></div>
 <div class="modal" id="orderModal"><div class="box"><button class="close" data-close="orderModal">✕</button><h2>Order summary</h2><div id="orderText"></div><button id="copyOrder" class="primary">Copy order</button><button id="finishOrder">Done</button></div></div>
 <div class="modal" id="detailModal"><div class="box"><button class="close" data-close="detailModal">✕</button><div id="detailContent"></div></div></div><footer class="footer">LEVEL UP Gaming Store · Demo marketplace · Prices in Kenyan shillings · © 2026</footer>
 <script>
+/* ═══════════════════════════ NAIROLAB CORE — START ═══════════════════════════
+   Shared functions for NAIROlab apps. Don't edit this block: build on it. */
+const AI = (() => {
+  let BASE = "";
+  const SQLJS_FILES = "https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/";
+  const settings = { chatModel: "qwen3:8b", temperature: 0.2, think: false };   // think: reason before answering (slower)
+
+  // ── Talking to the server ──────────────────────────────────────────────
+  async function request(path, body) {
+    if (!BASE) throw new Error("Not connected. Paste the tunnel URL and press Connect.");
+    const options = body === undefined ? {} :
+      { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+    const reply = await fetch(BASE + path, options);
+    if (!reply.ok) throw new Error("HTTP " + reply.status + " from " + path + ": " + (await reply.text()).slice(0, 200));
+    return reply;
+  }
+
+  async function connect(url) {
+    const clean = String(url || "").trim().replace(/\/+$/, "");
+    if (!/^https?:\/\//.test(clean)) throw new Error("The URL must start with https://");
+    BASE = clean;
+    try {
+      const data = await (await request("/api/tags")).json();
+      return data.models.map((m) => m.name);
+    } catch (error) { BASE = ""; throw error; }
+  }
+
+  function cleanUp(text) {             // remove <think>…</think> in case thinking wasn't switched off
+    return text.replace(/<think>[\s\S]*?(<\/think>|$)/g, "").trim();
+  }
+
+  // onThinking(textSoFar) streams the model's reasoning when thinking is on
+  async function chat(messages, { system, onToken, onThinking, think = settings.think } = {}) {
+    const all = system ? [{ role: "system", content: system }, ...messages] : messages;
+    const reply = await request("/api/chat", {
+      model: settings.chatModel, messages: all, stream: true, think: Boolean(think),
+      options: { temperature: settings.temperature },
+    });
+    const reader = reply.body.getReader();          // Ollama sends one JSON object per line
+    const decoder = new TextDecoder();
+    let pending = "", text = "", thinking = "";
+    const take = (line) => {
+      if (!line.trim()) return;
+      const chunk = JSON.parse(line);
+      if (chunk.error) throw new Error(chunk.error);
+      const message = chunk.message || {};
+      if (message.thinking) { thinking += message.thinking; if (onThinking) onThinking(thinking); }
+      text += message.content || "";
+      if (message.content && onToken) onToken(cleanUp(text));
+    };
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      pending += decoder.decode(value, { stream: true });
+      const lines = pending.split("\n");
+      pending = lines.pop();
+      lines.forEach(take);
+    }
+    take(pending);
+    return cleanUp(text);
+  }
+
+  const ask = (prompt, options) => chat([{ role: "user", content: prompt }], options);
+
+  function explain(error) {
+    const text = String((error && error.message) || error);
+    if (/Failed to fetch|NetworkError|Load failed|fetch failed/.test(text))
+      return "Could not reach the server. Check the URL, that the Colab cell is still running, and that this is the newest tunnel URL.";
+    if (text.includes("HTTP 403")) return "The server refused the request (403). Check the Colab notebook's OLLAMA_ORIGINS and host-header settings.";
+    if (/model .*not found/i.test(text)) return "The server doesn't have that model. Pull it in Colab first. (" + text + ")";
+    return text;
+  }
+
+  // ── SQL: one table in an SQLite database inside the browser ────────────
+  const sql = {
+    SQL: null, db: null, table: null, columns: [], types: [], numberColumns: [], source: "", computed: {},
+    exampleRows: 0,       // rows of real data shown to the AI. Small models tend to copy them as filters, so 0 by default.
+
+    // Open the page's catalogue. Edits saved on this laptop are kept, unless the page's CSV has changed.
+    // computed = { column_name: "SQL formula" } adds columns SQLite works out from the others.
+    async open(tableName, csvText, { computed = {} } = {}) {
+      this.computed = computed;
+      const source = fingerprint(csvText);
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem("nairolab_table")); } catch (e) {}
+      if (saved && saved.table === tableName && saved.source === source) {
+        try { return { ...(await this.loadCSV(tableName, saved.csv, source)), restored: true }; } catch (e) {}
+      }
+      return { ...(await this.loadCSV(tableName, csvText, source)), restored: false };
+    },
+
+    async loadCSV(tableName, csvText, source = fingerprint(csvText)) {
+      if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(tableName)) throw new Error("Table name: letters, digits and _ only.");
+      if (!this.SQL) this.SQL = await initSqlJs({ locateFile: (file) => SQLJS_FILES + file });
+      const lines = csvText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (lines.length < 2) throw new Error("The CSV needs a header line and at least one row.");
+      const columns = lines[0].split(",").map((c) => c.trim().toLowerCase().replace(/[^a-z0-9_]+/g, "_"));
+      const rows = lines.slice(1).map((l) => l.split(",").map((v) => v.trim()));
+      const bad = rows.findIndex((r) => r.length !== columns.length);
+      if (bad >= 0) throw new Error("Row " + (bad + 2) + " has " + rows[bad].length + " values, but there are " + columns.length + " columns.");
+
+      const isNumber = (v) => /^-?\d+(\.\d+)?$/.test(v);
+      const types = columns.map((_, i) => {
+        const values = rows.map((r) => r[i]).filter((v) => v !== "");
+        if (values.length && values.every((v) => /^-?\d+$/.test(v))) return "INTEGER";
+        if (values.length && values.every(isNumber)) return "REAL";
+        return "TEXT";
+      });
+
+      this.db = new this.SQL.Database();
+      this.db.run("CREATE TABLE " + tableName + " (" + columns.map((c, i) => c + " " + types[i]).join(", ") + ")");
+      this.table = tableName;
+      this.source = source;
+      this.columns = columns;
+      this.types = types;
+      this.numberColumns = columns.filter((_, i) => types[i] !== "TEXT");
+      const marks = columns.map(() => "?").join(", ");
+      for (const r of rows) this.db.run("INSERT INTO " + tableName + " (" + columns.join(", ") + ") VALUES (" + marks + ")", this.convert(r));
+      for (const [name, formula] of Object.entries(this.computed)) {     // e.g. final_price from price and discount
+        if (!/^[a-z_][a-z0-9_]*$/.test(name)) throw new Error("Computed column names: lower-case letters, digits and _ only.");
+        try { this.db.run("ALTER TABLE " + tableName + " ADD COLUMN " + name + " REAL GENERATED ALWAYS AS (" + formula + ") VIRTUAL"); }
+        catch (error) { throw new Error("Computed column " + name + ": " + error.message); }
+      }
+      this.save();
+      return { columns, rowCount: rows.length };
+    },
+
+    // Turn typed-in text into the right kind of value for each column (or stop with a clear message)
+    convert(values) {
+      if (values.length !== this.columns.length) throw new Error("Expected " + this.columns.length + " values.");
+      return values.map((value, i) => {
+        const v = String(value ?? "").trim();
+        if (v.includes(",")) throw new Error(this.columns[i] + ": commas aren't allowed in values.");
+        if (v === "") return null;
+        if (this.types[i] === "TEXT") return v;
+        if (!/^-?\d+(\.\d+)?$/.test(v)) throw new Error(this.columns[i] + " must be a number.");
+        return Number(v);
+      });
+    },
+
+    // ── Business edits: the page's own SQL, never the model's ──
+    rows() {                                  // every row, with SQLite's row id for editing and deleting
+      if (!this.db) return { columns: [], ids: [], rows: [] };
+      const res = this.db.exec("SELECT rowid, " + this.columns.join(", ") + " FROM " + this.table);
+      const values = res.length ? res[0].values : [];
+      return { columns: this.columns, ids: values.map((r) => r[0]), rows: values.map((r) => r.slice(1)) };
+    },
+    addRow(values) {
+      if (!this.db) throw new Error("No table yet. Load a CSV first.");
+      this.db.run("INSERT INTO " + this.table + " (" + this.columns.join(", ") + ") VALUES (" + this.columns.map(() => "?").join(", ") + ")", this.convert(values));
+      this.save();
+    },
+    updateRow(id, values) {
+      this.db.run("UPDATE " + this.table + " SET " + this.columns.map((c) => c + " = ?").join(", ") + " WHERE rowid = ?",
+                  [...this.convert(values), id]);
+      this.save();
+    },
+    deleteRow(id) {
+      this.db.run("DELETE FROM " + this.table + " WHERE rowid = ?", [id]);
+      this.save();
+    },
+    toCSV() {
+      const { columns, rows } = this.rows();
+      return [columns.join(", "), ...rows.map((r) => r.map((v) => v ?? "").join(", "))].join("\n");
+    },
+
+    // ── Saved on this laptop, so a page refresh keeps the data ──
+    save() {
+      try { localStorage.setItem("nairolab_table", JSON.stringify({ table: this.table, source: this.source, csv: this.toCSV() })); } catch (e) {}
+    },
+    async restore() {                          // reload the saved table, if there is one
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem("nairolab_table")); } catch (e) {}
+      if (!saved || !saved.table) return null;
+      try { return await this.loadCSV(saved.table, saved.csv, saved.source); } catch (e) { return null; }   // e.g. every row was deleted
+    },
+    forget() {
+      try { localStorage.removeItem("nairolab_table"); } catch (e) {}
+      this.db = null; this.table = null; this.columns = []; this.types = []; this.numberColumns = [];
+    },
+
+    run(query) {
+      if (!this.db) throw new Error("No table yet. Load a CSV first.");
+      if (!isSingleSelect(query)) throw new Error("Blocked: only a single SELECT query is allowed.");
+      this.db.exec("PRAGMA query_only = 1");               // the database refuses any change
+      try {
+        const result = this.db.exec(query);
+        return result.length ? { columns: result[0].columns, rows: result[0].values } : { columns: [], rows: [] };
+      } finally {
+        this.db.exec("PRAGMA query_only = 0");
+      }
+    },
+
+    describe() {
+      if (!this.db) return "";
+      const schema = this.db.exec("SELECT sql FROM sqlite_master WHERE name = '" + this.table + "'")[0].values[0][0];
+      const lines = [schema, ""];
+      if (this.exampleRows > 0) {
+        const sample = this.db.exec("SELECT * FROM " + this.table + " LIMIT " + Number(this.exampleRows))[0];
+        if (sample) lines.push("Example rows (they show the format only, not what the customer wants):",
+                               sample.columns.join(" | "), ...sample.values.map((r) => r.join(" | ")), "");
+      }
+      for (const c of this.columns) {
+        if (this.numberColumns.includes(c)) continue;
+        const res = this.db.exec("SELECT DISTINCT " + c + " FROM " + this.table + " WHERE " + c + " IS NOT NULL LIMIT 16");
+        const values = res.length ? res[0].values.map((v) => v[0]) : [];
+        if (values.length && values.length <= 15) lines.push("Values in " + c + ": " + values.sort().join(", "));
+      }
+      return lines.join("\n");
+    },
+
+    // Thinking (AI.settings.think) is used for writing the SQL, the hard step. The summary never thinks.
+    async answer(question, { rules = "", onToken, onThinking, wholeRows = false } = {}) {
+      const whole = wholeRows ? "\n- Start the query with SELECT * so every column is returned." : "";
+      if (!this.db) return { sql: "", columns: [], rows: [], answer: "", error: "No table yet. Load a CSV first." };
+      const reply = await ask(`You write SQLite queries.
+The table:
+${this.describe()}
+
+Rules:
+${rules}
+- Today's date is ${new Date().toISOString().slice(0, 10)}.
+- Match text with LIKE so capital letters and spelling slips still match.
+- Use only the columns listed in the table above.
+- Only add conditions that the question asks for.
+- Return at most 20 rows.${whole}
+- Reply with ONE SQLite SELECT query and nothing else.
+
+Question: ${question}`, { onThinking });                                    // 1. the model writes SQL
+      const query = extractSQL(reply);
+      let result;
+      try { result = this.run(query); }                                     // 2. the app runs it, read-only
+      catch (error) { return { sql: query, columns: [], rows: [], answer: "", error: String(error.message || error) }; }
+      if (!result.rows.length) return { sql: query, ...result, answer: "No matches.", error: "" };
+      const table = [result.columns.join(" | "), ...result.rows.map((r) => r.join(" | "))].join("\n");
+      const answer = await ask(`Question: ${question}
+Results from the database:
+${table}
+
+Using only these results, answer in 2-3 short, friendly sentences.`, { onToken, think: false });   // 3. the model sums up
+      return { sql: query, ...result, answer, error: "" };
+    },
+  };
+
+  function fingerprint(text) {               // a short code that changes whenever the text changes
+    let h = 5381;
+    for (let i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
+    return h.toString(36) + "-" + text.length;
+  }
+
+  function extractSQL(text) {
+    const fenced = text.match(/```(?:sql)?\s*([\s\S]*?)```/i);
+    return (fenced ? fenced[1] : text).trim().replace(/;\s*$/, "").trim();
+  }
+  function isSingleSelect(query) {
+    const first = (query.trim().split(/\s+/)[0] || "").toUpperCase();
+    return (first === "SELECT" || first === "WITH") && !query.includes(";");
+  }
+
+  return { settings, connect, chat, ask, explain, sql, extractSQL, isSingleSelect };
+})();
+/* ════════════════════════════ NAIROLAB CORE — END ════════════════════════════ */
+</script>
+<script>
 const seed=[['🎮','EA Sports FC 26','games','PlayStation','sports','new',6500,10,18],['🏎️','Forza Horizon 5','games','Xbox','racing','new',5200,15,12],['🕷️','Marvels Spider-Man 2','games','PlayStation','action adventure','new',7200,0,9],['⚔️','Elden Ring','games','Multi-platform','RPG','new',6800,20,7],['🚗','Grand Theft Auto V','games','PlayStation','action','used',2500,0,15],['🎮','PlayStation 5 Slim','consoles','PlayStation','console','new',78000,5,6],['🟩','Xbox Series S','consoles','Xbox','console','used',38500,0,4],['🕹️','DualSense Wireless Controller','controllers','PlayStation','controller','new',9500,10,20],['🎧','Pulse 3D Wireless Headset','accessories','PlayStation','headset','new',12500,15,8],['⌨️','Mechanical Gaming Keyboard','accessories','PC','keyboard','new',7500,0,11],['🖱️','RGB Gaming Mouse','accessories','PC','mouse','new',3200,5,25],['💻','Gaming Laptop RTX 4060','gaming pcs','PC','laptop','new',165000,8,3],['🏹','Zelda Tears of the Kingdom','games','Nintendo','adventure','new',7200,5,8],['🍄','Super Mario Bros Wonder','games','Nintendo','platformer','new',5900,0,10],['🥷','Mortal Kombat 1','games','Multi-platform','fighting','new',6500,10,7],['🏀','NBA 2K26','games','PlayStation','sports','new',6400,12,9],['🏁','F1 25','games','Xbox','racing','new',6800,8,6],['🧟','Resident Evil 4 Remake','games','PlayStation','survival horror','new',6100,10,5],['🗡️','Ghost of Tsushima','games','PlayStation','action adventure','new',5700,0,11],['🌌','Starfield','games','Xbox','RPG','new',5500,15,4],['🥊','Street Fighter 6','games','Multi-platform','fighting','new',5900,5,8],['🧱','Minecraft','games','Multi-platform','sandbox','new',3500,0,20],['🎮','Nintendo Switch OLED','consoles','Nintendo','console','new',42000,5,5],['🎮','DualSense Edge','controllers','PlayStation','pro controller','new',28500,0,3],['🟩','Xbox Wireless Controller','controllers','Xbox','controller','new',8500,8,12],['🎧','HyperX Cloud II','accessories','Multi-platform','headset','new',11500,10,9],['🎙️','USB Gaming Microphone','accessories','PC','microphone','new',6800,0,6],['🪑','Gaming Chair','accessories','PC','chair','new',24500,12,4],['🖥️','27-inch 144Hz Monitor','accessories','PC','monitor','new',32000,10,5],['💾','1TB Portable SSD','accessories','Multi-platform','storage','new',12500,5,14],['🖥️','Gaming Desktop RTX 4070','gaming pcs','PC','desktop','new',235000,7,2],['🎮','Steam Deck OLED','consoles','PC','handheld console','new',89000,5,3]];
 const kinds=[['🎮','Game Bundle','games','PlayStation','bundle',5900],['🟩','Xbox Game Bundle','games','Xbox','bundle',5400],['🍄','Nintendo Game Bundle','games','Nintendo','bundle',6200],['🖥️','PC Gaming Bundle','games','PC','bundle',4900],['🎧','Gaming Headset','accessories','Multi-platform','headset',8500],['🕹️','Wireless Controller','controllers','Multi-platform','controller',7800],['⌨️','Mechanical Keyboard','accessories','PC','keyboard',7200],['🖱️','RGB Gaming Mouse','accessories','PC','mouse',3500],['🖥️','Gaming Monitor','accessories','PC','monitor',28500],['💻','PC Upgrade Kit','gaming pcs','PC','upgrade kit',18500],['🪑','Gaming Chair','accessories','PC','chair',22000],['💾','Portable SSD','accessories','Multi-platform','storage',10500],['🎙️','Streaming Microphone','accessories','PC','microphone',6500],['📷','Streaming Webcam','accessories','PC','webcam',5500],['🔌','Charging Dock','accessories','Multi-platform','charging dock',4200],['🎒','Console Carry Case','accessories','Multi-platform','case',2800],['🕹️','Arcade Fight Stick','controllers','Multi-platform','fight stick',14500],['🎮','Handheld Console','consoles','Multi-platform','handheld',42000],['🧩','Collectors Bundle','accessories','Multi-platform','collector bundle',7500],['🔊','Gaming Speakers','accessories','PC','speakers',6800]];
 const fmt=n=>'KSh '+Math.round(n).toLocaleString('en-KE');let products,cart={},category='all',query='',editId=null;let wishlist=JSON.parse(localStorage.getItem('levelup_pwa_wishlist')||'[]');
 try{products=JSON.parse(localStorage.getItem('levelup_pwa_products_v1'))||[]}catch{products=[]}if(!products.length){products=seed.map((r,i)=>make(r,i+1));for(let i=0;i<1000;i++){let b=kinds[i%kinds.length],n=i+1;products.push(make([b[0],b[1]+' — Sample Listing '+String(n).padStart(4,'0'),b[2],b[3],b[4],n%2?'new':'used',b[5]+((n*137)%12000),[0,5,10,15,20][n%5],1+n%12],seed.length+n))}save()}
-function make(r,id){return {id:id||Date.now()+Math.random(),image:r[0],name:r[1],category:r[2],platform:r[3],genre:r[4],condition:r[5],price:Number(r[6]),discount:Number(r[7])||0,stock:Number(r[8])||0,shop:'Level Up Store',area:'Nairobi CBD'}}function save(){localStorage.setItem('levelup_pwa_products_v1',JSON.stringify(products))}function price(p){return p.price*(1-(Number(p.discount)||0)/100)}function h(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function make(r,id){return {id:id||Date.now()+Math.random(),image:r[0],name:r[1],category:r[2],platform:r[3],genre:r[4],condition:r[5],price:Number(r[6]),discount:Number(r[7])||0,stock:Number(r[8])||0,shop:'Level Up Store',area:'Nairobi CBD'}}function save(){window.aiDirty=true;localStorage.setItem('levelup_pwa_products_v1',JSON.stringify(products))}function price(p){return p.price*(1-(Number(p.discount)||0)/100)}function h(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function drawFilters(){let cats=['all',...new Set(products.map(p=>p.category))];document.getElementById('filters').innerHTML=cats.map(c=>`<button class="chip ${category===c?'active':''}" onclick="setCategory('${h(c)}')">${h(c)}</button>`).join('')}function setCategory(c){category=c;render()}
 function card(p){let pic=/^https:\/\//i.test(p.image)?`<img src="${h(p.image)}" alt="${h(p.name)}">`:h(p.image||'🎮');let fav=wishlist.includes(String(p.id));return `<article class="card"><button class="wish ${fav?'on':''}" aria-label="Wishlist" onclick="toggleWish(${p.id})">${fav?'♥':'♡'}</button><div class="pic">${pic}</div>${p.discount?`<span class="sale">-${p.discount}% OFF</span>`:''}<div class="tag">${h(p.platform)} · ${h(p.condition)}</div><div class="name">${h(p.name)}</div><div class="price">${fmt(price(p))}${p.discount?`<span class="was">${fmt(p.price)}</span>`:''}</div><div class="tag">${h(p.genre)} · ${h(p.area||'Nairobi')}</div><div class="stock">${p.stock>0?'● '+p.stock+' in stock':'Out of stock'}</div><div class="actions"><button onclick="details(${p.id})">Details</button><button class="primary" onclick="addCart(${p.id})" ${p.stock<1?'disabled':''}>Add to cart</button></div></article>`}
 function updateUltraStats(){let deals=products.filter(p=>Number(p.discount)>0).length,available=products.filter(p=>Number(p.stock)>0).length;document.getElementById('ultraProducts').textContent=products.length.toLocaleString();document.getElementById('ultraDeals').textContent=deals.toLocaleString();document.getElementById('ultraStock').textContent=available.toLocaleString();document.getElementById('wishCount').textContent=wishlist.length;}
@@ -32,7 +308,7 @@ function showWishlist(){if(wishlist.length===0){ultraToast('Your wishlist is emp
 function ultraToast(msg){let old=document.querySelector('.toast-ultra');if(old)old.remove();let t=document.createElement('div');t.className='toast-ultra';t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),1800);}
 
 function render(){drawFilters();let list=products.filter(p=>(category==='all'||p.category===category)&&(!query||`${p.name} ${p.platform} ${p.genre} ${p.category} ${p.condition}`.toLowerCase().includes(query.toLowerCase())));let sort=document.getElementById('sort')?.value||'featured';if(sort==='low')list.sort((a,b)=>price(a)-price(b));if(sort==='high')list.sort((a,b)=>price(b)-price(a));if(sort==='discount')list.sort((a,b)=>b.discount-a.discount);if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));document.getElementById('grid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">No products found. Try a different search.</div>';document.getElementById('count').textContent=products.length.toLocaleString()+' listings';document.getElementById('showing').textContent=`Showing ${list.length} products`;updateUltraStats();}
-function search(){let q=document.getElementById('search').value.trim();query=q; // lightweight natural-language parsing
+function keywordSearch(){let q=document.getElementById('search').value.trim();query=q; // lightweight natural-language parsing
 let m=q.match(/(?:under|below|less than)\s*(\d+(?:\.\d+)?\s*k?)/i);if(m){let budget=Number(m[1].replace(/k$/i,''))*(/k$/i.test(m[1])?1000:1);products=products;window.budgetFilter=budget}else window.budgetFilter=null;
 let catMatch=['games','consoles','controllers','accessories','gaming pcs'].find(c=>q.toLowerCase().includes(c));if(catMatch)category=catMatch;let plat=['playstation','xbox','nintendo','pc'].find(p=>q.toLowerCase().includes(p));if(plat){query= q.replace(/\b(under|below|less than)\s*\d+\s*k?\b/i,'').trim();}render();if(window.budgetFilter){let list=products.filter(p=>(category==='all'||p.category===category)&&(!query||`${p.name} ${p.platform} ${p.genre} ${p.category}`.toLowerCase().includes(query.toLowerCase()))&&price(p)<window.budgetFilter);document.getElementById('grid').innerHTML=list.map(card).join('')||'<div class="empty">No items under that budget.</div>';document.getElementById('showing').textContent=`${list.length} products under ${fmt(window.budgetFilter)}`}}
 document.getElementById('wishlistBtn').onclick=showWishlist;document.getElementById('searchBtn').onclick=search;document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')search()});document.getElementById('sort').onchange=render;
@@ -52,7 +328,82 @@ function orderText(){let f=document.getElementById('checkout'),d=new FormData(f)
 document.getElementById('checkout').onsubmit=e=>{e.preventDefault();if(!Object.keys(cart).length){alert('Your cart is empty');return}let text=orderText();document.getElementById('orderText').innerHTML='<pre style="white-space:pre-wrap">'+h(text)+'</pre>';openModal('orderModal')};document.getElementById('copyOrder').onclick=async()=>{try{await navigator.clipboard.writeText(orderText());alert('Order copied')}catch{alert('Copy unavailable; select and copy the order text manually')}};document.getElementById('finishOrder').onclick=()=>{for(let id in cart){let p=products.find(x=>x.id==id);if(p)p.stock=Math.max(0,p.stock-cart[id])}cart={};save();drawCart();closeModal('orderModal');closeModal('cartModal');document.getElementById('checkout').reset();render();switchAdmin(false)};
 render();drawCart();
 
-/* PWA 5 — this version has no AI server-connect/Core block. The QR server parameter is therefore not used. */
+/* ═══ AI LINK: Text-to-SQL search through the NAIROlab core ═══
+   The store's own products stay the source of truth. Before each AI search they are copied into an
+   in-browser SQLite table (without the picture column), and the AI's answer rows are matched back to
+   the products by id so the normal cards are shown. If the AI is not connected, the old keyword search runs. */
+AI.sql.save=()=>{};   // the store already saves its products itself; don't keep a second copy
+const $=id=>document.getElementById(id);
+const AI_COMPUTED={final_price:"price * (1 - discount / 100.0)"};
+const AI_RULES=`- Prices are in Kenyan shillings (KSh). "10k" means 10000.
+- final_price is what the customer pays after the discount. Use it for any question about cost or budget.
+- category is one of: games, consoles, controllers, accessories, gaming pcs.
+- platform is one of: PlayStation, Xbox, Nintendo, PC, Multi-platform.
+- condition is new or used.
+- discount is a percentage. discount > 0 means the item is on sale.
+- stock is how many are available. stock > 0 means in stock.
+- genre is a short type such as RPG, racing, headset, keyboard, monitor.
+- name is the product name. Search it with LIKE '%word%'.`;
+let aiOnline=false;
+const aiClean=v=>String(v??'').replace(/[,\r\n]+/g,' ').trim();
+function aiCSV(){
+  const text=['id','name','category','platform','genre','condition','shop','area'],num=['price','discount','stock'];
+  const keys=['id',...text.slice(1),...num];
+  const cell=(p,k)=>k==='id'?aiClean(p.id):num.includes(k)?(Number(p[k])||0):aiClean(p[k]);
+  return [keys.join(','),...products.map(p=>keys.map(k=>cell(p,k)).join(','))].join('\n');
+}
+async function aiSync(){
+  if(!window.aiDirty&&AI.sql.db)return;
+  AI.sql.computed=AI_COMPUTED;
+  await AI.sql.loadCSV('products',aiCSV());
+  window.aiDirty=false;
+}
+function aiClear(){
+  $('aiResult').classList.add('hidden');
+  $('heading').textContent='FEATURED GEAR';
+}
+async function aiSearch(q){
+  AI.settings.think=$('think').checked;
+  $('aiResult').classList.remove('hidden');
+  $('aiAnswer').textContent=AI.settings.think?'Thinking…':'Looking…';
+  $('aiThinking').textContent='';$('aiTiming').textContent='';
+  $('aiThinkBox').classList.toggle('hidden',!AI.settings.think);
+  $('aiSqlBox').classList.add('hidden');
+  $('heading').textContent='AI RESULTS ⚡';
+  $('filters').innerHTML='';$('grid').innerHTML='';$('showing').textContent='';
+  const started=performance.now();
+  try{
+    await aiSync();
+    const r=await AI.sql.answer(q,{rules:AI_RULES,wholeRows:true,
+      onToken:t=>$('aiAnswer').textContent=t,
+      onThinking:t=>$('aiThinking').textContent=t});
+    $('aiAnswer').textContent=r.error||r.answer;
+    $('aiTiming').textContent='Answered in '+((performance.now()-started)/1000).toFixed(1)+' s'+(AI.settings.think?' with thinking on':'');
+    const idCol=r.columns.indexOf('id');
+    const found=idCol<0?[]:r.rows.map(row=>products.find(p=>p.id==row[idCol])).filter(Boolean);
+    $('grid').innerHTML=found.length?found.map(card).join(''):(r.error?'':'<div class="empty">No matching products to show.</div>');
+    $('showing').textContent=found.length+' matching products';
+    if(r.sql){$('aiSql').textContent=r.sql;$('aiSqlBox').classList.remove('hidden')}
+  }catch(e){$('aiAnswer').textContent=AI.explain(e)}
+}
+async function search(){
+  const q=$('search').value.trim();
+  if(!q){query='';aiClear();render();return}
+  if(!aiOnline){aiClear();keywordSearch();return}
+  await aiSearch(q);
+}
+$('aiBack').onclick=()=>{$('search').value='';query='';category='all';aiClear();render();window.scrollTo(0,0)};
+try{$('aiUrl').value=localStorage.getItem('levelup_ai_url')||''}catch(e){}
+$('aiConnect').onclick=async()=>{
+  const s=$('aiStatus');s.textContent='Connecting…';s.className='';
+  try{
+    await AI.connect($('aiUrl').value);
+    try{localStorage.setItem('levelup_ai_url',$('aiUrl').value.trim())}catch(e){}
+    aiOnline=true;s.textContent='AI online';s.className='good';
+    $('search').placeholder='Ask the AI, e.g. PlayStation games under 6k';
+    ultraToast('AI connected ⚡');
+  }catch(e){aiOnline=false;s.textContent='AI offline';s.className='bad';alert(AI.explain(e))}
+};
 /* PWA 6 — service-worker registration */
 if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker registration failed',err));
 </script></body></html>
